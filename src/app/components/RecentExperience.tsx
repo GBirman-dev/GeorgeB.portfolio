@@ -18,12 +18,12 @@ export function RecentExperience() {
               Role: Co-Creator, Product Lead
             </p>
             <p className="text-gray-300 leading-relaxed max-w-md">
-              Architected the brand and growth strategy for KeyScout's entry
-              into the Dutch rental market, growing the platform from zero to
-              500 users in seven months. By leading a strategic pivot and
-              platform relaunch, I doubled the user acquisition rate,
-              outperforming all previous marketing efforts and securing a
-              sustainable competitive advantage.
+              {/* TODO(georgi): "doubled the user acquisition rate" and the 2x KPIs below are not in the vault Keep list. Confirm or remove. */}
+              Led the brand and growth strategy for KeyScout's entry into the
+              Dutch rental market, reaching 350 subscriptions in 8 months. By
+              leading a strategic pivot and platform relaunch, I doubled the
+              user acquisition rate, outperforming all previous marketing
+              efforts.
             </p>
           </div>
 

@@ -70,9 +70,10 @@ export default function HestivaPlatforms() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
                 { label: "Role", value: "Product Owner" },
+                // TODO(georgi): vault timeline has Hestiva from Feb 2025 (2022-2023 was LeadMind). Confirm dates.
                 { label: "Timeline", value: "2022–2023 & 2025–2026" },
                 { label: "Scope", value: "End-to-end product, growth, partnerships" },
-                { label: "Outcome", value: "17,000+ registered users & partnerships with HousingAnywhere and Kamernet" },
+                { label: "Outcome", value: "17,000 MAU & partnerships with HousingAnywhere and Kamernet" },
               ].map((fact) => (
                 <div key={fact.label}>
                   <p className="text-xs font-semibold tracking-wider uppercase text-[#1A2A22]/40 mb-1">
@@ -398,6 +399,7 @@ export default function HestivaPlatforms() {
             {[
               {
                 icon: <Users className="w-6 h-6" />,
+                // TODO(georgi): 10k baseline and "registered users" wording are not in the vault Keep list (Keep says 17,000 MAU). Confirm.
                 metric: "10k → 17k",
                 label: "Registered users in eight months, a 70% increase through funnel optimization and repositioning",
               },

@@ -70,6 +70,7 @@ export default function TanaruzBoats() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
                 { label: "Role", value: "UX Consultant → UX Lead" },
+                // TODO(georgi): vault has Tanaruz as freelance Oct 2021 to Jun 2022. Confirm 2023-2024 dates.
                 { label: "Timeline", value: "2021, 2023–2024" },
                 { label: "Scope", value: "Website, iOS app, configurator, rebrand" },
                 { label: "Outcome", value: "5+ boats sold, product validated in-market" },
@@ -156,7 +157,8 @@ export default function TanaruzBoats() {
               <ul className="space-y-4">
                 {[
                   "Led UX across web and mobile platforms as UX Lead",
-                  "Managed and mentored a team of 2 designers and 1 intern",
+                  // TODO(georgi): team size not in vault Keep list (Keep: 2 designers, 5 interns, 2 converted, at LeadMind). Confirm.
+                "Managed and mentored a team of 2 designers and 1 intern",
                   "Defined product direction for configurator and application flows",
                   "Bridged design, development, and engineering by translating complex marine and manufacturing data into intuitive, production-ready user experiences",
                   "Bridged product, design, and business to support sales and growth",

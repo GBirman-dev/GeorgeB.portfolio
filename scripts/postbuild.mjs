@@ -12,19 +12,19 @@ const siteUrl = "https://georgebirman.com";
 const routes = [
   {
     path: "project/hestiva-platforms",
-    title: "Hestiva Platforms Case Study — Georgi Birman",
+    title: "Hestiva Platforms Case Study | Georgi Birman",
     description:
-      "Scaling a community-driven real estate platform from social traction to product-market fit: 10k→17k registered users in eight months, +45% paid conversion, and affiliate partnerships with HousingAnywhere and Kamernet.",
+      "Scaling a community-driven real estate platform from social traction to product-market fit: 17,000 MAU, +45% paid conversion (A/B validated), and affiliate partnerships with HousingAnywhere and Kamernet.",
   },
   {
     path: "project/tanaruz-boats",
-    title: "Tanaruz Boats Case Study — Georgi Birman",
+    title: "Tanaruz Boats Case Study | Georgi Birman",
     description:
       "Designing a digital ecosystem for a new category of 3D-printed electric boats, translating complex manufacturing into a brand, website, and product configurator.",
   },
   {
     path: "project/rawidea",
-    title: "RAW IDEA Case Study — Georgi Birman",
+    title: "RAW IDEA Case Study | Georgi Birman",
     description:
       "Defining a parent brand and digital foundation for a next-generation manufacturing ecosystem.",
   },
@@ -35,7 +35,7 @@ const baseTitle = /<title>[^<]*<\/title>/;
 const baseDescription = /(<meta\s+name="description"\s+content=")[^"]*(")/;
 
 for (const route of routes) {
-  const url = `${siteUrl}/${route.path}`;
+  const url = `${siteUrl}/${route.path}/`; // trailing slash: GitHub Pages 301s the bare path
   let html = base
     .replace(baseTitle, `<title>${route.title}</title>`)
     .replace(baseDescription, `$1${route.description}$2`)

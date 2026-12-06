@@ -16,16 +16,17 @@ export function Hero() {
           </div>
           <div className="space-y-3 flex-1 min-w-0">
             <h1 className="text-3xl md:text-5xl font-bold leading-[1.12] text-[#1A2A22] max-w-lg">
-              Turning product vision into scalable, high-performing systems
+              Product Owner for platforms that need to grow
             </h1>
             <p className="text-sm font-semibold tracking-wide text-[#1A2A22]/60 uppercase">
               Product Owner &amp; Senior Product Designer
             </p>
             <p className="text-base text-gray-600 leading-relaxed max-w-lg">
-              I help product teams eliminate friction that silently drains
-              revenue, owning outcomes from the design decision to the funnel
-              metric to the roadmap trade-off. 8 years in design, 4+ years
-              leading product.
+              {/* TODO(georgi): 17,000 MAU (vault Keep wording) vs "registered users" in the old copy. Confirm MAU.
+                  TODO(georgi): confirm +45% conversion and -25% drop-off come from the same A/B test. */}
+              I run discovery, roadmap and A/B tests with design, dev and
+              partners. At Hestiva: +45% conversion and -25% drop-off (A/B
+              validated), 17,000 MAU. KeyScout: 350 subscriptions in 8 months.
             </p>
             <div className="flex gap-4 pt-3">
               <a href="/Resume-Georgi-Birman.pdf" download className="px-6 py-3 bg-[#1A2A22] text-white rounded-xl hover:bg-[#0f1814] transition-colors font-medium">
@@ -37,6 +38,13 @@ export function Hero() {
             </div>
           </div>
         </div>
+        {/* Swiss-ready strip */}
+        {/* TODO(georgi): Georgi to confirm showing "EU citizen, B permit" publicly. If yes, add it as a <li> after Lausanne. Not rendered. */}
+        <ul className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[#1A2A22]/80">
+          <li>Based in Lausanne</li>
+          <li>EN C1 / NL C1 / RU native / DE A2 / FR A1</li>
+          <li>Available with 1 month notice</li>
+        </ul>
       </div>
     </section>
   );

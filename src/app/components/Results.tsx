@@ -4,13 +4,14 @@ export function Results() {
       icon: "/assets/icons/impact.svg",
       title: "Impact",
       description:
-        "Scaled Hestiva from 10,000 to 17,000 registered users in eight months and delivered a 45% uplift in paid conversion through structured A/B experimentation. Co-created KeyScout, growing it from zero to 500 users in seven months.",
+        // TODO(georgi): confirm 17,000 is MAU (vault Keep) and that +45% / -25% are from the same A/B test.
+        "At Hestiva, +45% conversion and -25% drop-off (A/B validated), with 17,000 MAU. Co-created KeyScout, which reached 350 subscriptions in 8 months.",
     },
     {
       icon: "/assets/icons/scale.svg",
       title: "Scale",
       description:
-        "Led and delivered 20+ digital products, building scalable foundations for early-stage and growing platforms. Created core product systems that enabled new market entries and long-term product evolution.",
+        "Led 6 client projects in 12 months and ran 8+ discovery workshops. Built a design system across 4 platforms, and built the design function from zero: 2 designers, 5 interns, 2 converted.",
     },
     {
       icon: "/assets/icons/leadership.svg",
