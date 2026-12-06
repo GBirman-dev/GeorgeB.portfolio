@@ -14,7 +14,7 @@ const routes = [
     path: "project/hestiva-platforms",
     title: "Hestiva Platforms Case Study | Georgi Birman",
     description:
-      "Scaling a community-driven real estate platform from social traction to product-market fit: 17,000 MAU, +45% paid conversion (A/B validated), and affiliate partnerships with HousingAnywhere and Kamernet.",
+      "Scaling a community-driven real estate platform from social traction to product-market fit: 18,000 active registered users, +45% conversion (A/B validated), v3 shipped, and affiliate partnerships with HousingAnywhere and Kamernet.",
   },
   {
     path: "project/tanaruz-boats",

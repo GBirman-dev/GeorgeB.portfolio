@@ -16,24 +16,24 @@ export function Hero() {
           </div>
           <div className="space-y-3 flex-1 min-w-0">
             <h1 className="text-3xl md:text-5xl font-bold leading-[1.12] text-[#1A2A22] max-w-lg">
-              Product Owner for platforms that need to grow
+              Product Owner for growth and platform products
             </h1>
             <p className="text-sm font-semibold tracking-wide text-[#1A2A22]/60 uppercase">
-              Product Owner &amp; Senior Product Designer
+              Lausanne · Open to a contract
             </p>
             <p className="text-base text-gray-600 leading-relaxed max-w-lg">
-              {/* TODO(georgi): 17,000 MAU (vault Keep wording) vs "registered users" in the old copy. Confirm MAU.
-                  TODO(georgi): confirm +45% conversion and -25% drop-off come from the same A/B test. */}
-              I run discovery, roadmap and A/B tests with design, dev and
-              partners. At Hestiva: +45% conversion and -25% drop-off (A/B
-              validated), 17,000 MAU. KeyScout: 350 subscriptions in 8 months.
+              {/* TODO(georgi): -25% drop-off is left off until you confirm it came from the same A/B test as +45%.
+                  TODO(georgi): "conversion" is unqualified until you confirm paid vs checkout. Add any v3 metric here. */}
+              +45% conversion (A/B validated). KeyScout: 350 subscriptions in 8
+              months. 18,000 active registered users at Hestiva Platforms, with
+              platform v3 released with improved UX/UI.
             </p>
             <div className="flex gap-4 pt-3">
-              <a href="/Resume-Georgi-Birman.pdf" download className="px-6 py-3 bg-[#1A2A22] text-white rounded-xl hover:bg-[#0f1814] transition-colors font-medium">
-                Download Resume
+              <a href="mailto:birmangeorgi@gmail.com" className="px-6 py-3 bg-[#1A2A22] text-white rounded-xl hover:bg-[#0f1814] transition-colors font-medium">
+                Get in touch
               </a>
-              <a href="#recent-experience" className="px-6 py-3 border border-[#1A2A22] text-[#1A2A22] rounded-xl hover:bg-white/60 transition-colors font-medium">
-                View Work
+              <a href="/Resume-Georgi-Birman.pdf" download className="px-6 py-3 border border-[#1A2A22] text-[#1A2A22] rounded-xl hover:bg-white/60 transition-colors font-medium">
+                Download Resume
               </a>
             </div>
           </div>

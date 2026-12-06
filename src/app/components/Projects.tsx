@@ -7,7 +7,7 @@ export function Projects() {
       title: "Hestiva Platforms",
       subtitle: "Scaling Cross-Border Living",
       description:
-        "Led product, UX, and growth strategy to transform a rental platform into a scalable Benelux marketplace.",
+        "Led product, UX, and growth strategy to transform a rental platform into a scalable Benelux marketplace. 18,000 active registered users, v3 shipped with improved UX/UI.",
       image: "/assets/project-thumbnails/hestiva-platforms-project-thumbnail.webp",
       url: "/project/hestiva-platforms",
       internal: true,

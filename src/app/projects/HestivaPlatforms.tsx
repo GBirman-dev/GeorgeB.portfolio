@@ -73,7 +73,7 @@ export default function HestivaPlatforms() {
                 // TODO(georgi): vault timeline has Hestiva from Feb 2025 (2022-2023 was LeadMind). Confirm dates.
                 { label: "Timeline", value: "2022–2023 & 2025–2026" },
                 { label: "Scope", value: "End-to-end product, growth, partnerships" },
-                { label: "Outcome", value: "17,000 MAU & partnerships with HousingAnywhere and Kamernet" },
+                { label: "Outcome", value: "18,000 active registered users, v3 shipped, partnerships with HousingAnywhere and Kamernet" },
               ].map((fact) => (
                 <div key={fact.label}>
                   <p className="text-xs font-semibold tracking-wider uppercase text-[#1A2A22]/40 mb-1">
@@ -395,18 +395,24 @@ export default function HestivaPlatforms() {
           </div>
 
           {/* Impact metrics */}
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
                 icon: <Users className="w-6 h-6" />,
-                // TODO(georgi): 10k baseline and "registered users" wording are not in the vault Keep list (Keep says 17,000 MAU). Confirm.
-                metric: "10k → 17k",
-                label: "Registered users in eight months, a 70% increase through funnel optimization and repositioning",
+                metric: "18,000",
+                label: "Active registered users on the platform",
               },
               {
                 icon: <TrendingUp className="w-6 h-6" />,
                 metric: "+45%",
-                label: "Uplift in paid conversion on a multi-step paywall through structured A/B experimentation",
+                // TODO(georgi): confirm "paid" vs "checkout" conversion before restoring the qualifier.
+                label: "Uplift in conversion on a multi-step paywall through structured A/B experimentation",
+              },
+              {
+                icon: <Layers className="w-6 h-6" />,
+                // TODO(georgi): add any v3 metric (adoption, conversion, support load). None is claimed yet.
+                metric: "v3 shipped",
+                label: "Released the new Hestiva platform version with improved UX/UI",
               },
               {
                 icon: <Layers className="w-6 h-6" />,

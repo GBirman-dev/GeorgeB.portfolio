@@ -4,8 +4,8 @@ export function Results() {
       icon: "/assets/icons/impact.svg",
       title: "Impact",
       description:
-        // TODO(georgi): confirm 17,000 is MAU (vault Keep) and that +45% / -25% are from the same A/B test.
-        "At Hestiva, +45% conversion and -25% drop-off (A/B validated), with 17,000 MAU. Co-created KeyScout, which reached 350 subscriptions in 8 months.",
+        // TODO(georgi): -25% drop-off is left off until you confirm it came from the same A/B test as +45%.
+        "At Hestiva Platforms, +45% conversion (A/B validated) and 18,000 active registered users, and platform v3 released with improved UX/UI. Co-created KeyScout, which reached 350 subscriptions in 8 months.",
     },
     {
       icon: "/assets/icons/scale.svg",
