@@ -45,7 +45,7 @@ export default function HestivaPlatforms() {
         <div className="max-w-7xl mx-auto pt-2 pb-6">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm text-[#1A2A22]/60 hover:text-[#1A2A22] transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-[#1A2A22]/75 hover:text-[#1A2A22] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to all projects
@@ -75,7 +75,7 @@ export default function HestivaPlatforms() {
                 { label: "Outcome", value: "18,000 active registered users, v3 shipped, partnerships with HousingAnywhere and Kamernet" },
               ].map((fact) => (
                 <div key={fact.label}>
-                  <p className="text-xs font-semibold tracking-wider uppercase text-[#1A2A22]/40 mb-1">
+                  <p className="text-xs font-semibold tracking-wider uppercase text-[#1A2A22]/75 mb-1">
                     {fact.label}
                   </p>
                   <p className="text-sm font-medium text-[#1A2A22]">
@@ -104,7 +104,11 @@ export default function HestivaPlatforms() {
         <div className="max-w-7xl mx-auto">
           <div className="rounded-2xl overflow-hidden bg-[#F8F9FA]">
             <ImageWithFallback
+              loading="eager"
+              {...{ fetchpriority: "high" }}
               src={`${IMG}/Facebook-intro-hestiva-platforms.webp`}
+                width={1600}
+                height={1103}
               alt="Hestiva Platforms – Facebook community introduction"
               className="w-full h-auto object-cover"
             />
@@ -117,7 +121,7 @@ export default function HestivaPlatforms() {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-12 gap-12">
             <div className="md:col-span-4">
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#A0C8B1] mb-2">
+              <p className="text-xs font-semibold tracking-wider uppercase text-signal mb-2">
                 Overview
               </p>
               <h2 className="text-3xl md:text-[40px] font-bold leading-tight text-[#1A2A22]">
@@ -151,7 +155,7 @@ export default function HestivaPlatforms() {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#A0C8B1] mb-2">
+              <p className="text-xs font-semibold tracking-wider uppercase text-signal mb-2">
                 My Role
               </p>
               <h2 className="text-3xl md:text-[40px] font-bold leading-tight text-[#1A2A22] mb-8">
@@ -177,6 +181,8 @@ export default function HestivaPlatforms() {
             <div className="rounded-2xl overflow-hidden bg-[#F8F9FA]">
               <ImageWithFallback
                 src={`${IMG}/mobile-first-rent-search.webp`}
+                width={1333}
+                height={2000}
                 alt="Mobile-first rent search interface"
                 className="w-full h-auto object-cover"
               />
@@ -248,7 +254,7 @@ export default function HestivaPlatforms() {
       <section className="px-6 md:px-20 py-20">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-xs font-semibold tracking-wider uppercase text-[#A0C8B1] mb-2">
+            <p className="text-xs font-semibold tracking-wider uppercase text-signal mb-2">
               Approach
             </p>
             <h2 className="text-3xl md:text-[40px] font-bold leading-tight text-[#1A2A22]">
@@ -284,6 +290,8 @@ export default function HestivaPlatforms() {
             <div className="rounded-2xl overflow-hidden bg-[#F8F9FA]">
               <ImageWithFallback
                 src={`${IMG}/tenants-search-rent-benelux.webp`}
+                width={1000}
+                height={1000}
                 alt="Tenant search and rent flow for Benelux market"
                 className="w-full h-auto object-cover"
               />
@@ -315,6 +323,8 @@ export default function HestivaPlatforms() {
             <div className="md:order-1 rounded-2xl overflow-hidden bg-[#F8F9FA]">
               <ImageWithFallback
                 src={`${IMG}/agents-hestiva-accessible.webp`}
+                width={1600}
+                height={1066}
                 alt="Hestiva agents accessibility interface"
                 className="w-full h-auto object-cover"
               />
@@ -346,6 +356,8 @@ export default function HestivaPlatforms() {
             <div className="rounded-2xl overflow-hidden bg-[#F8F9FA]">
               <ImageWithFallback
                 src={`${IMG}/Old-new-side-by-side.webp`}
+                width={1400}
+                height={933}
                 alt="Old versus new design comparison"
                 className="w-full h-auto object-cover"
               />
@@ -359,7 +371,7 @@ export default function HestivaPlatforms() {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
             <div>
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#A0C8B1] mb-2">
+              <p className="text-xs font-semibold tracking-wider uppercase text-signal mb-2">
                 Growth &amp; Extra Moves
               </p>
               <h2 className="text-3xl md:text-[40px] font-bold leading-tight text-[#1A2A22] mb-6">
@@ -387,6 +399,8 @@ export default function HestivaPlatforms() {
             <div className="rounded-2xl overflow-hidden bg-white">
               <ImageWithFallback
                 src={`${IMG}/Social-media-introduction-traffic.webp`}
+                width={1000}
+                height={694}
                 alt="Social media and traffic growth"
                 className="w-full h-auto object-cover"
               />
@@ -404,7 +418,7 @@ export default function HestivaPlatforms() {
               {
                 icon: <TrendingUp className="w-6 h-6" />,
                 metric: "+45%",
-                label: "Uplift in checkout conversion to paid subscription on a multi-step paywall, with -25% drop-off, in one A/B test",
+                label: "On KeyScout, a Hestiva product: checkout conversion to paid subscription, with -25% drop-off, in one A/B test of v1 against v2",
               },
               {
                 icon: <Layers className="w-6 h-6" />,
@@ -441,7 +455,7 @@ export default function HestivaPlatforms() {
       <section className="px-6 md:px-20 py-20">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold tracking-wider uppercase text-[#A0C8B1] mb-2">
+            <p className="text-xs font-semibold tracking-wider uppercase text-signal mb-2">
               Outcomes
             </p>
             <h2 className="text-3xl md:text-[40px] font-bold leading-tight text-[#1A2A22] mb-10">
@@ -478,6 +492,8 @@ export default function HestivaPlatforms() {
           <div className="rounded-2xl overflow-hidden bg-[#F8F9FA]">
             <ImageWithFallback
               src={`${IMG}/onboarding-partners-scaling-hestiva.webp`}
+                width={2000}
+                height={857}
               alt="Onboarding partners and scaling Hestiva"
               className="w-full h-auto object-cover"
             />
@@ -491,6 +507,8 @@ export default function HestivaPlatforms() {
           <div className="rounded-2xl overflow-hidden bg-[#F8F9FA]">
             <ImageWithFallback
               src={`${IMG}/timeless-design-modern-young-professionals-free.webp`}
+                width={1600}
+                height={2000}
               alt="Hestiva – Modern design for young professionals"
               className="w-full h-auto object-cover"
             />

@@ -45,7 +45,7 @@ export default function RawIdea() {
         <div className="max-w-7xl mx-auto pt-2 pb-6">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm text-[#1A2A22]/60 hover:text-[#1A2A22] transition-colors"
+            className="inline-flex items-center gap-2 text-sm text-[#1A2A22]/75 hover:text-[#1A2A22] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to all projects
@@ -75,7 +75,7 @@ export default function RawIdea() {
                 { label: "Outcome", value: "Established Raw Idea as parent brand and foundation for future digital products" },
               ].map((fact) => (
                 <div key={fact.label}>
-                  <p className="text-xs font-semibold tracking-wider uppercase text-[#1A2A22]/40 mb-1">
+                  <p className="text-xs font-semibold tracking-wider uppercase text-[#1A2A22]/75 mb-1">
                     {fact.label}
                   </p>
                   <p className="text-sm font-medium text-[#1A2A22]">
@@ -104,7 +104,11 @@ export default function RawIdea() {
         <div className="max-w-7xl mx-auto">
           <div className="rounded-2xl overflow-hidden bg-[#F8F9FA]">
             <ImageWithFallback
+              loading="eager"
+              {...{ fetchpriority: "high" }}
               src={`${IMG}/intro-rawidea-project.webp`}
+                width={1600}
+                height={1066}
               alt="Raw Idea – Brand identity and digital foundation"
               className="w-full h-auto object-cover"
             />
@@ -117,7 +121,7 @@ export default function RawIdea() {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-12 gap-12">
             <div className="md:col-span-4">
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#A0C8B1] mb-2">
+              <p className="text-xs font-semibold tracking-wider uppercase text-signal mb-2">
                 Overview
               </p>
               <h2 className="text-3xl md:text-[40px] font-bold leading-tight text-[#1A2A22]">
@@ -151,7 +155,7 @@ export default function RawIdea() {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#A0C8B1] mb-2">
+              <p className="text-xs font-semibold tracking-wider uppercase text-signal mb-2">
                 My Role
               </p>
               <h2 className="text-3xl md:text-[40px] font-bold leading-tight text-[#1A2A22] mb-8">
@@ -178,6 +182,8 @@ export default function RawIdea() {
             <div className="rounded-2xl overflow-hidden bg-[#F8F9FA]">
               <ImageWithFallback
                 src={`${IMG}/mobile-what-business-does.webp`}
+                width={952}
+                height={1938}
                 alt="Raw Idea mobile experience – what the business does"
                 className="w-full h-auto object-contain"
               />
@@ -249,7 +255,7 @@ export default function RawIdea() {
       <section className="px-6 md:px-20 py-20">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-xs font-semibold tracking-wider uppercase text-[#A0C8B1] mb-2">
+            <p className="text-xs font-semibold tracking-wider uppercase text-signal mb-2">
               Approach
             </p>
             <h2 className="text-3xl md:text-[40px] font-bold leading-tight text-[#1A2A22]">
@@ -285,6 +291,8 @@ export default function RawIdea() {
             <div className="rounded-2xl overflow-hidden bg-[#F8F9FA]">
               <ImageWithFallback
                 src={`${IMG}/about-business-materials.webp`}
+                width={2000}
+                height={1335}
                 alt="Raw Idea business materials and brand positioning"
                 className="w-full h-auto object-contain"
               />
@@ -319,6 +327,8 @@ export default function RawIdea() {
             <div className="md:order-1 rounded-2xl overflow-hidden bg-[#F8F9FA]">
               <ImageWithFallback
                 src={`${IMG}/about-tech-rawidea-revolutionary-industry.webp`}
+                width={1600}
+                height={1231}
                 alt="Raw Idea technology and revolutionary industry approach"
                 className="w-full h-auto object-contain"
               />
@@ -353,6 +363,8 @@ export default function RawIdea() {
             <div className="rounded-2xl overflow-hidden bg-[#F8F9FA]">
               <ImageWithFallback
                 src={`${IMG}/error-secondary-pages-rawidea.webp`}
+                width={1600}
+                height={1067}
                 alt="Raw Idea secondary pages and error states"
                 className="w-full h-auto object-contain"
               />
@@ -366,7 +378,7 @@ export default function RawIdea() {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#A0C8B1] mb-2">
+              <p className="text-xs font-semibold tracking-wider uppercase text-signal mb-2">
                 Product Foundation
               </p>
               <h2 className="text-3xl md:text-[40px] font-bold leading-tight text-[#1A2A22] mb-6">
@@ -391,6 +403,8 @@ export default function RawIdea() {
             <div className="rounded-2xl overflow-hidden bg-white">
               <ImageWithFallback
                 src={`${IMG}/mobile-menu.webp`}
+                width={952}
+                height={1938}
                 alt="Raw Idea mobile menu and navigation structure"
                 className="w-full h-auto object-contain"
               />
@@ -404,7 +418,7 @@ export default function RawIdea() {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
             <div className="md:order-2">
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#A0C8B1] mb-2">
+              <p className="text-xs font-semibold tracking-wider uppercase text-signal mb-2">
                 Growth &amp; Extra Impact
               </p>
               <h2 className="text-3xl md:text-[40px] font-bold leading-tight text-[#1A2A22] mb-6">
@@ -429,6 +443,8 @@ export default function RawIdea() {
             <div className="md:order-1 rounded-2xl overflow-hidden bg-[#F8F9FA]">
               <ImageWithFallback
                 src={`${IMG}/poster-marketing-advertisement.webp`}
+                width={2000}
+                height={1333}
                 alt="Raw Idea marketing poster and advertisement"
                 className="w-full h-auto object-contain"
               />
@@ -477,7 +493,7 @@ export default function RawIdea() {
       <section className="px-6 md:px-20 py-20 bg-[#F8F9FA]">
         <div className="max-w-7xl mx-auto">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold tracking-wider uppercase text-[#A0C8B1] mb-2">
+            <p className="text-xs font-semibold tracking-wider uppercase text-signal mb-2">
               Outcomes
             </p>
             <h2 className="text-3xl md:text-[40px] font-bold leading-tight text-[#1A2A22] mb-10">
@@ -516,6 +532,8 @@ export default function RawIdea() {
           <div className="rounded-2xl overflow-hidden bg-[#F8F9FA]">
             <ImageWithFallback
               src={`${IMG}/Laptop-showcase-rawidea.webp`}
+                width={1600}
+                height={1066}
               alt="Raw Idea – Laptop showcase of the brand platform"
               className="w-full h-auto object-cover"
             />
