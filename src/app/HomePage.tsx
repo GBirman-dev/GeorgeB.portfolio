@@ -1,20 +1,16 @@
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { Results } from "./components/Results";
-import { RecentExperience } from "./components/RecentExperience";
-import { Projects } from "./components/Projects";
+import { Cases } from "./components/Cases";
 import { Testimonials } from "./components/Testimonials";
 import { FooterCTA } from "./components/FooterCTA";
 import { Footer } from "./components/Footer";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-paper">
       <Header />
       <Hero />
-      <Results />
-      <RecentExperience />
-      <Projects />
+      <Cases />
       <Testimonials />
       <FooterCTA />
       <Footer />
