@@ -9,6 +9,7 @@ export function Projects() {
       description:
         "Led product, UX, and growth strategy to transform a rental platform into a scalable Benelux marketplace. 18,000 active registered users, v3 shipped with improved UX/UI.",
       image: "/assets/project-thumbnails/hestiva-platforms-project-thumbnail.webp",
+      imageHeight: 1127,
       url: "/project/hestiva-platforms",
       internal: true,
     },
@@ -18,6 +19,7 @@ export function Projects() {
       description:
         "Designed and launched a full digital ecosystem for an emerging manufacturing category.",
       image: "/assets/project-thumbnails/Tanaruz-boats-project-thumbnail.webp",
+      imageHeight: 823,
       url: "/project/tanaruz-boats",
       internal: true,
     },
@@ -27,6 +29,7 @@ export function Projects() {
       description:
         "Crafted a bold digital identity that directly increased customer acquisition.",
       image: "/assets/project-thumbnails/Raw-idea-project-thumbnail.webp",
+      imageHeight: 1130,
       url: "/project/rawidea",
       internal: true,
     },
@@ -49,6 +52,10 @@ export function Projects() {
                 <ImageWithFallback
                   src={project.image}
                   alt={project.title}
+                  width={1400}
+                  height={project.imageHeight}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto object-cover"
                 />
               </div>

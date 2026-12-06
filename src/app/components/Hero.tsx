@@ -10,6 +10,10 @@ export function Hero() {
               <ImageWithFallback
                 src="/assets/hero-profile/George-Birman-profile-photo.webp"
                 alt="Georgi Birman"
+                width={960}
+                height={1051}
+                decoding="async"
+                {...{ fetchpriority: "high" }}
                 className="w-60 md:w-[280px] h-auto object-cover rounded-2xl"
               />
             </div>
