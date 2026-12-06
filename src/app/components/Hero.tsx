@@ -18,15 +18,12 @@ export function Hero() {
             <h1 className="text-3xl md:text-5xl font-bold leading-[1.12] text-[#1A2A22] max-w-lg">
               Product Owner for growth and platform products
             </h1>
-            <p className="text-sm font-semibold tracking-wide text-[#1A2A22]/60 uppercase">
-              Lausanne · Open to a contract
-            </p>
             <p className="text-base text-gray-600 leading-relaxed max-w-lg">
-              {/* TODO(georgi): -25% drop-off is left off until you confirm it came from the same A/B test as +45%.
-                  TODO(georgi): "conversion" is unqualified until you confirm paid vs checkout. Add any v3 metric here. */}
-              +45% conversion (A/B validated). KeyScout: 350 subscriptions in 8
-              months. 18,000 active registered users at Hestiva Platforms, with
-              platform v3 released with improved UX/UI.
+              {/* TODO(georgi): add any v3 metric here. None is claimed yet. */}
+              +45% checkout conversion to paid subscription and -25% drop-off,
+              in one A/B test. KeyScout: 350 subscriptions in 8 months. 18,000
+              active registered users at Hestiva Platforms, with platform v3
+              released with improved UX/UI.
             </p>
             <div className="flex gap-4 pt-3">
               <a href="mailto:birmangeorgi@gmail.com" className="px-6 py-3 bg-[#1A2A22] text-white rounded-xl hover:bg-[#0f1814] transition-colors font-medium">
@@ -39,9 +36,8 @@ export function Hero() {
           </div>
         </div>
         {/* Swiss-ready strip */}
-        {/* TODO(georgi): Georgi to confirm showing "EU citizen, B permit" publicly. If yes, add it as a <li> after Lausanne. Not rendered. */}
         <ul className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[#1A2A22]/80">
-          <li>Based in Lausanne</li>
+          <li>Lausanne · B permit · Open to a contract</li>
           <li>EN C1 / NL C1 / RU native / DE A2 / FR A1</li>
           <li>Available with 1 month notice</li>
         </ul>

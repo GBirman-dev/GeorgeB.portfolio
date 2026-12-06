@@ -70,8 +70,7 @@ export default function TanaruzBoats() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
                 { label: "Role", value: "UX Consultant → UX Lead" },
-                // TODO(georgi): vault has Tanaruz as freelance Oct 2021 to Jun 2022. Confirm 2023-2024 dates.
-                { label: "Timeline", value: "2021, 2023–2024" },
+                { label: "Timeline", value: "Oct 2021 to 2023" },
                 { label: "Scope", value: "Website, iOS app, configurator, rebrand" },
                 { label: "Outcome", value: "5+ boats sold, product validated in-market" },
               ].map((fact) => (
@@ -132,9 +131,9 @@ export default function TanaruzBoats() {
                 engineering, and design.
               </p>
               <p className="text-base text-gray-600 leading-relaxed">
-                I joined initially in 2021 as a UX Consultant, focusing on
+                I joined in 2021 as a UX Consultant, focusing on
                 improving how complex product configurations were communicated to
-                customers. In 2023, I returned as UX Lead to drive a full redesign
+                customers. I stayed on through 2023, and as UX Lead I drove a full redesign
                 of the digital experience, aligning the product, brand, and user
                 journey into a cohesive ecosystem.
               </p>

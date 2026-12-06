@@ -70,8 +70,7 @@ export default function HestivaPlatforms() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
                 { label: "Role", value: "Product Owner" },
-                // TODO(georgi): vault timeline has Hestiva from Feb 2025 (2022-2023 was LeadMind). Confirm dates.
-                { label: "Timeline", value: "2022–2023 & 2025–2026" },
+                { label: "Timeline", value: "Feb 2025 to present" },
                 { label: "Scope", value: "End-to-end product, growth, partnerships" },
                 { label: "Outcome", value: "18,000 active registered users, v3 shipped, partnerships with HousingAnywhere and Kamernet" },
               ].map((fact) => (
@@ -405,8 +404,7 @@ export default function HestivaPlatforms() {
               {
                 icon: <TrendingUp className="w-6 h-6" />,
                 metric: "+45%",
-                // TODO(georgi): confirm "paid" vs "checkout" conversion before restoring the qualifier.
-                label: "Uplift in conversion on a multi-step paywall through structured A/B experimentation",
+                label: "Uplift in checkout conversion to paid subscription on a multi-step paywall, with -25% drop-off, in one A/B test",
               },
               {
                 icon: <Layers className="w-6 h-6" />,

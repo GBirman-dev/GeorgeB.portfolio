@@ -4,8 +4,7 @@ export function Results() {
       icon: "/assets/icons/impact.svg",
       title: "Impact",
       description:
-        // TODO(georgi): -25% drop-off is left off until you confirm it came from the same A/B test as +45%.
-        "At Hestiva Platforms, +45% conversion (A/B validated) and 18,000 active registered users, and platform v3 released with improved UX/UI. Co-created KeyScout, which reached 350 subscriptions in 8 months.",
+        "At Hestiva Platforms, +45% checkout conversion to paid subscription and -25% drop-off, in one A/B test, and 18,000 active registered users. Platform v3 released with improved UX/UI. Co-created KeyScout, which reached 350 subscriptions in 8 months.",
     },
     {
       icon: "/assets/icons/scale.svg",
