@@ -42,6 +42,9 @@
 h1, h2 { text-wrap: balance; overflow-wrap: anywhere; }
 /* Portrait swap */
 .portrait-b { opacity: 0; transition: opacity 280ms var(--ease); }
+.portrait { transition: background-color 600ms var(--ease); -webkit-touch-callout: none; user-select: none; touch-action: pan-y; }
+.portrait img { pointer-events: none; }
+.portrait-done { background-color: #fff; }
 .portrait-on .portrait-b, .portrait:focus-visible .portrait-b { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .portrait-b { transition: none; }

@@ -1,12 +1,23 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { CV, EMAIL } from "./lib";
 
 const SENTENCE = "I turn half-built products into things people pay for.";
 
 function Portrait() {
+  // step 1 idle, step 2 hover/hold, step 3 after 2.5s: green gone until reload
   const [on, setOn] = useState(false);
-  const touch = (e: React.PointerEvent) => e.pointerType !== "mouse";
+  const [done, setDone] = useState(false);
+  const timer = useRef<number>();
+  const start = () => {
+    setOn(true);
+    clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setDone(true), 2500);
+  };
+  const stop = () => {
+    clearTimeout(timer.current);
+    setOn(false);
+  };
   return (
     <div className="mx-auto w-[72%] md:w-full max-w-[440px] md:mr-0 md:ml-auto">
       <div
@@ -14,12 +25,13 @@ function Portrait() {
         aria-label="Engraved portrait of Georgi Birman"
         tabIndex={0}
         data-cursor="Hover"
-        onPointerEnter={() => setOn(true)}
-        onPointerDown={() => setOn(true)}
-        onPointerLeave={() => setOn(false)}
-        onPointerUp={(e) => touch(e) && setOn(false)}
-        onPointerCancel={() => setOn(false)}
-        className={`portrait relative block w-full aspect-[4/5] overflow-hidden rounded-[24px] bg-mint ${on ? "portrait-on" : ""}`}
+        onPointerEnter={(e) => e.pointerType === "mouse" && start()}
+        onPointerDown={start}
+        onPointerLeave={stop}
+        onPointerUp={(e) => e.pointerType !== "mouse" && stop()}
+        onPointerCancel={stop}
+        onContextMenu={(e) => e.preventDefault()}
+        className={`portrait relative block w-full aspect-[4/5] overflow-hidden rounded-[24px] bg-mint ${on || done ? "portrait-on" : ""} ${done ? "portrait-done" : ""}`}
       >
         <span aria-hidden="true" className="portrait-tag absolute left-3 top-3 z-10 inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-paper">
           <span className="size-2 rounded-full bg-lime" />
