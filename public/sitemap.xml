@@ -5,15 +5,19 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://georgebirman.com/project/hestiva-platforms</loc>
+    <loc>https://georgebirman.com/project/onlycandidate/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://georgebirman.com/project/tanaruz-boats</loc>
+    <loc>https://georgebirman.com/project/hestiva-platforms/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://georgebirman.com/project/tanaruz-boats/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://georgebirman.com/project/rawidea</loc>
+    <loc>https://georgebirman.com/project/rawidea/</loc>
     <priority>0.6</priority>
   </url>
 </urlset>
