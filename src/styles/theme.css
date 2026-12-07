@@ -3,30 +3,31 @@
 :root {
   --font-size: 16px;
 
-  /* v2 tokens (portfolio-v2-spec.md, part 2) */
-  --ink: #1A2A22;
-  --paper: #F7F8F5;
-  --mint: #E8F0EA;
-  --accent-line: #A0C8B1; /* lines, dots, fills only. Never text: about 2:1 on white. */
-  --signal: #1F6B45; /* "variant wins" state, 6:1 on paper */
-  --hairline: rgb(26 42 34 / 0.1);
-  --space-section: clamp(64px, 10vw, 144px);
+  /* v3 tokens (creative-direction-v3.md) */
+  --ink: #14201A;
+  --paper: #F4F3EE;
+  --mint: #A0C8B1; /* fills and dividers only, never text */
+  --green: #1F6B45; /* links, CTA outline, icons */
+  --lime: #D6F26B; /* background behind ink only, never text */
+  --hairline: rgb(20 32 26 / 0.12);
+  --space-section: clamp(56px, 7vw, 96px);
   --radius-media: 24px;
   --radius-control: 12px;
-  --background: #ffffff;
-  --foreground: #1A2A22;
-  --card: #ffffff;
-  --card-foreground: #1A2A22;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --background: #F4F3EE;
+  --foreground: #14201A;
+  --card: #F4F3EE;
+  --card-foreground: #14201A;
   --popover: oklch(1 0 0);
-  --popover-foreground: #1A2A22;
-  --primary: #1A2A22;
+  --popover-foreground: #14201A;
+  --primary: #14201A;
   --primary-foreground: #ffffff;
   --secondary: #F8F8FA;
-  --secondary-foreground: #1A2A22;
+  --secondary-foreground: #14201A;
   --muted: #ececf0;
   --muted-foreground: #5f5f70;
   --accent: #A0C8B1;
-  --accent-foreground: #1A2A22;
+  --accent-foreground: #14201A;
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
   --border: rgba(0, 0, 0, 0.1);
@@ -35,7 +36,7 @@
   --switch-background: #cbced4;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: oklch(0.708 0 0);
+  --ring: #1F6B45;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -90,18 +91,20 @@
 }
 
 @theme inline {
-  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-ink: var(--ink);
   --color-paper: var(--paper);
   --color-mint: var(--mint);
-  --color-accent-line: var(--accent-line);
-  --color-signal: var(--signal);
+  --color-green: var(--green);
+  --color-lime: var(--lime);
   --color-hairline: var(--hairline);
-  --text-display: clamp(2.5rem, 6vw, 5rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.02em;
-  --text-title: clamp(1.75rem, 3.5vw, 3rem);
+  --text-display: clamp(2.75rem, 7vw, 5.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-title: clamp(1.75rem, 3.5vw, 2.75rem);
   --text-title--line-height: 1.1;
   --text-number: clamp(2.5rem, 5vw, 4rem);
   --text-number--line-height: 1;
@@ -154,7 +157,9 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-paper text-ink font-sans;
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
   /**

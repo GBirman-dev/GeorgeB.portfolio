@@ -4,31 +4,18 @@
 // 2. Copies index.html to 404.html as the fallback for any remaining paths.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
+import { cases } from "../src/content/cases.ts";
 
 const dist = "dist";
 const base = readFileSync(join(dist, "index.html"), "utf8");
 const siteUrl = "https://georgebirman.com";
 
-const routes = [
-  {
-    path: "project/hestiva-platforms",
-    title: "Hestiva Platforms Case Study | Georgi Birman",
-    description:
-      "Scaling a community-driven real estate platform from social traction to product-market fit: 18,000 active registered users, platform v3 released with improved UX/UI, and affiliate partnerships with HousingAnywhere and Kamernet.",
-  },
-  {
-    path: "project/tanaruz-boats",
-    title: "Tanaruz Boats Case Study | Georgi Birman",
-    description:
-      "Designing a digital ecosystem for a new category of 3D-printed electric boats, translating complex manufacturing into a brand, website, and product configurator.",
-  },
-  {
-    path: "project/rawidea",
-    title: "RAW IDEA Case Study | Georgi Birman",
-    description:
-      "Defining a parent brand and digital foundation for a next-generation manufacturing ecosystem.",
-  },
-];
+const slugs = { onlycandidate: "onlycandidate", "hestiva-platforms": "hestiva-platforms", "tanaruz-boats": "tanaruz-boats", rawidea: "raw-idea" };
+import { meta } from "../src/content/meta.ts";
+const routes = Object.entries(slugs).map(([route, slug]) => {
+  const c = cases.find((x) => x.slug === slug);
+  return { path: `project/${route}`, title: meta[route][0], description: meta[route][1], h1: c.title, p: c.oneLiner };
+});
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const baseTitle = /<title>[^<]*<\/title>/;
@@ -63,6 +50,10 @@ for (const route of routes) {
       /(name="twitter:description"\s+content=")[^"]*(")/,
       `$1${route.description}$2`
     );
+
+  html = html
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/, "")
+    .replace(/(<div id="root">)[\s\S]*?(<\/div>\s*<\/body>)/, `$1\n      <h1>${route.h1}</h1>\n      <p>${route.p}</p>\n      <p><a href="/">Georgi Birman, home</a></p>\n    $2`);
 
   const dir = join(dist, route.path);
   mkdirSync(dir, { recursive: true });

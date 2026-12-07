@@ -1,71 +1,81 @@
-// TODO(georgi): one human detail for the stat strip. It stays hidden while this is empty.
-const HUMAN_DETAIL = "";
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { CV, EMAIL } from "./lib";
 
 const SENTENCE = "I turn half-built products into things people pay for.";
 
-const strip = [
-  { label: "Role", value: "Technical Product Owner" },
-  { label: "Based", value: "Lausanne" },
-  { label: "Availability", value: "Open to a contract" },
-  { label: "Languages", value: "EN C1 · NL C1 · RU native · DE A2" },
-  ...(HUMAN_DETAIL ? [{ label: "One more thing", value: HUMAN_DETAIL }] : []),
-];
+function Portrait() {
+  const [on, setOn] = useState(false);
+  const touch = (e: React.PointerEvent) => e.pointerType !== "mouse";
+  return (
+    <div className="mx-auto w-[72%] md:w-full max-w-[440px] md:mr-0 md:ml-auto">
+      <div
+        role="img"
+        aria-label="Engraved portrait of Georgi Birman"
+        tabIndex={0}
+        data-cursor="Hover"
+        onPointerEnter={() => setOn(true)}
+        onPointerDown={() => setOn(true)}
+        onPointerLeave={() => setOn(false)}
+        onPointerUp={(e) => touch(e) && setOn(false)}
+        onPointerCancel={() => setOn(false)}
+        className={`portrait relative block w-full aspect-[4/5] overflow-hidden rounded-[24px] bg-mint ${on ? "portrait-on" : ""}`}
+      >
+        <span aria-hidden="true" className="portrait-tag absolute left-3 top-3 z-10 inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-paper">
+          <span className="size-2 rounded-full bg-lime" />
+          <span className="tag-fine">Hover</span>
+          <span className="tag-coarse">Hold</span>
+        </span>
+        <img
+          src="/assets/brand/profile-4x5.webp"
+          alt=""
+          width={880}
+          height={1100}
+          loading="eager"
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 size-full object-cover mix-blend-multiply"
+        />
+        <img
+          src="/assets/brand/profile-hover-4x5.webp"
+          alt=""
+          aria-hidden="true"
+          width={880}
+          height={1100}
+          loading="eager"
+          decoding="sync"
+          className="portrait-b absolute inset-0 size-full object-cover mix-blend-multiply"
+        />
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
   return (
-    <section className="bg-paper px-6 md:px-20 pt-10 pb-14 md:pt-16 md:pb-20">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-12 gap-10 md:gap-12 items-center">
-          <div className="md:col-span-7 md:order-1">
-            <h1 className="text-display font-semibold text-ink max-w-3xl">
-              {SENTENCE.split(" ").map((word, i) => (
-                <span key={i}>
-                  <span className="rise" style={{ animationDelay: `${i * 30}ms` }}>
-                    {word}
-                  </span>{" "}
-                </span>
-              ))}
-            </h1>
-            <p className="mt-6 text-lg text-ink/80 max-w-xl">
-              Technical Product Owner | Growth and Platform | UX/UI Design Background
-            </p>
-            <p className="mt-2 text-base text-ink/70">
-              Lausanne · B permit · Open to a contract
-            </p>
-            <div className="flex flex-wrap gap-4 pt-8">
-              <a
-                href="mailto:birmangeorgi@gmail.com"
-                className="px-6 py-3 min-h-11 bg-ink text-white rounded-xl hover:bg-[#0f1814] transition-colors font-medium"
-              >
-                Get in touch
-              </a>
-              <a
-                href="/Resume-Georgi-Birman.pdf"
-                download
-                className="px-6 py-3 min-h-11 border border-ink text-ink rounded-xl hover:bg-white/60 transition-colors font-medium"
-              >
-                Download Resume
-              </a>
-            </div>
-          </div>
-
-          {/* TODO(georgi): swap this placeholder for the new avatar (4:5, under 80 KB). */}
-          <div className="hidden md:flex md:col-span-5 md:order-2 md:justify-end">
-            <div
-              aria-hidden="true"
-              className="w-40 md:w-full max-w-sm aspect-[4/5] rounded-[24px] bg-mint"
-            />
+    <section className="px-6 md:px-20 pt-8 pb-[var(--space-section)] md:pt-16">
+      <div className="max-w-[1200px] mx-auto grid md:grid-cols-12 gap-10 md:gap-12 items-end">
+        <div className="md:col-span-7 md:order-1 order-2 md:self-center">
+          <h1 className="text-[clamp(2.5rem,5.6vw,5rem)] leading-[1.02] tracking-[-0.03em] font-semibold text-ink max-w-[16em]">
+            {SENTENCE.split(" ").map((word, i) => (
+              <span key={i}>
+                <span className="rise" style={{ animationDelay: `${i * 30}ms` }}>{word}</span>{" "}
+              </span>
+            ))}
+          </h1>
+          <p className="mt-6 text-lg text-ink/80 max-w-[62ch]">
+            Technical Product Owner. Open to full-time and contract roles in Lausanne, in person or hybrid in Switzerland, or remote.
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+            <a href={`mailto:${EMAIL}`} className="btn-primary">Get in touch</a>
+            <a href={CV} download className="link-grow">
+              CV <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
-
-        <dl className="mt-14 md:mt-20 pt-8 border-t border-hairline grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-6">
-          {strip.map((item) => (
-            <div key={item.label}>
-              <dt className="text-label font-mono uppercase text-ink/75">{item.label}</dt>
-              <dd className="mt-1 text-base font-medium text-ink">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="md:col-span-5 md:order-2 order-1">
+          <Portrait />
+        </div>
       </div>
     </section>
   );

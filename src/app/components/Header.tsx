@@ -1,20 +1,29 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { CV, EMAIL } from "./lib";
 
 export function Header() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   return (
-    <header className="py-6 px-6 md:px-20">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Link to="/" className="text-sm font-bold tracking-wider uppercase text-[#1A2A22] hover:opacity-70 transition-opacity">
-          GEORGI BIRMAN
+    <header className={`sticky top-0 z-40 bg-paper border-b transition-colors ${scrolled ? "border-hairline" : "border-transparent"}`}>
+      <div className="px-6 md:px-20">
+      <div className="max-w-[1200px] mx-auto h-16 flex items-center justify-between">
+        <Link to="/" aria-label="Georgi Birman, home" className="inline-flex min-h-11 items-center">
+          <img src="/assets/brand/logo.webp" alt="" width={86} height={64} className="h-8 w-auto" />
         </Link>
-        <div className="flex gap-3">
-          <a href="/Resume-Georgi-Birman.pdf" download className="px-5 py-2 text-sm bg-white border border-[#1A2A22] text-[#1A2A22] rounded-xl hover:bg-gray-50 transition-colors font-medium">
-            Resume
-          </a>
-          <a href="mailto:birmangeorgi@gmail.com" className="px-5 py-2 text-sm bg-[#1A2A22] text-white rounded-xl hover:bg-[#0f1814] transition-colors font-medium">
-            Contact
-          </a>
-        </div>
+        <nav aria-label="Main" className="flex items-center gap-6">
+          <Link to="/#work" className="hidden md:inline text-ink hover:underline underline-offset-4">Work</Link>
+          <Link to="/#about" className="hidden md:inline text-ink hover:underline underline-offset-4">About</Link>
+          <a href={CV} download className="hidden md:inline text-ink hover:underline underline-offset-4">CV</a>
+          <a href={`mailto:${EMAIL}`} className="btn-ghost !min-h-11 !px-5">Contact</a>
+        </nav>
+      </div>
       </div>
     </header>
   );

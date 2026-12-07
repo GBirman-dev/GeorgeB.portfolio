@@ -1,17 +1,31 @@
-import { BrowserRouter, Routes, Route } from "react-router";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router";
 import HomePage from "./HomePage";
-import HestivaPlatforms from "./projects/HestivaPlatforms";
-import TanaruzBoats from "./projects/TanaruzBoats";
-import RawIdea from "./projects/RawIdea";
+import CasePage from "./CasePage";
+import { CursorLabel } from "./components/CursorLabel";
+import { meta, homeMeta } from "../content/meta";
+
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    const [title, description] = meta[pathname.replace("/project/", "")] ?? homeMeta;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    const el = hash && document.getElementById(hash.slice(1));
+    if (el) el.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+}
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollManager />
+      <CursorLabel />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/project/hestiva-platforms" element={<HestivaPlatforms />} />
-        <Route path="/project/tanaruz-boats" element={<TanaruzBoats />} />
-        <Route path="/project/rawidea" element={<RawIdea />} />
+        <Route path="/project/:slug" element={<CasePage />} />
       </Routes>
     </BrowserRouter>
   );
