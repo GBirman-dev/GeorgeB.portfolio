@@ -10,7 +10,8 @@
   --green: #1F6B45; /* links, CTA outline, icons */
   --lime: #D6F26B; /* background behind ink only, never text */
   --hairline: rgb(20 32 26 / 0.12);
-  --space-section: clamp(56px, 7vw, 96px);
+  --space-section: clamp(88px, 64px + 6.2vw, 128px);
+  --space-half: calc(var(--space-section) * 0.6);
   --radius-media: 24px;
   --radius-control: 12px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);

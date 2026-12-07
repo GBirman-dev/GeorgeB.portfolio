@@ -53,21 +53,21 @@ function Portrait() {
 
 export function Hero() {
   return (
-    <section className="px-6 md:px-20 pt-8 pb-[var(--space-section)] md:pt-16">
-      <div className="max-w-[1200px] mx-auto grid md:grid-cols-12 gap-10 md:gap-12 items-end">
+    <section className="px-6 md:px-20 pt-10 pb-14 md:pt-20 md:pb-20">
+      <div className="max-w-[1200px] mx-auto grid md:grid-cols-12 gap-10 md:gap-14 items-end">
         <div className="md:col-span-7 md:order-1 order-2 md:self-center">
-          <h1 className="text-[clamp(2.5rem,5.6vw,5rem)] leading-[1.02] tracking-[-0.03em] font-semibold text-ink max-w-[16em]">
+          <h1 className="text-[clamp(2.5rem,5.6vw,5rem)] leading-[1.05] md:leading-[1.02] tracking-[-0.03em] font-semibold text-ink max-w-[16em]">
             {SENTENCE.split(" ").map((word, i) => (
               <span key={i}>
                 <span className="rise" style={{ animationDelay: `${i * 30}ms` }}>{word}</span>{" "}
               </span>
             ))}
           </h1>
-          <p className="mt-6 text-lg text-ink/80 max-w-[62ch]">
+          <p className="mt-7 text-lg leading-[1.6] text-ink/80 max-w-[60ch]">
             Technical Product Owner. Open to full-time and contract roles in Lausanne, in person or hybrid in Switzerland, or remote.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
-            <a href={`mailto:${EMAIL}`} className="btn-primary">Get in touch</a>
+          <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+            <a href={`mailto:${EMAIL}`} className="btn-primary w-full sm:w-auto">Get in touch</a>
             <a href={CV} download className="link-grow">
               CV <ArrowRight className="size-4" aria-hidden="true" />
             </a>

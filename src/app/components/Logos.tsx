@@ -1,3 +1,4 @@
+const SOFT = ["borgplaats.webp", "dotswan.webp", "aminahcapital.webp", "fundforward.webp"]; // low-res sources, shown smaller
 const LOGOS: [string, string, number, number][] = [
   ["Hestiva Platforms", "hestiva.svg", 200, 25],
   ["KeyScout", "keyscout.svg", 142, 27],
@@ -16,7 +17,7 @@ function List({ hidden }: { hidden?: boolean }) {
     <ul className="marquee-list" aria-hidden={hidden || undefined}>
       {LOGOS.map(([name, file, w, h]) => (
         <li key={name}>
-          <img src={`/assets/logos/${file}`} alt={hidden ? "" : name} width={w} height={h} loading="eager" decoding="async" className="marquee-logo" />
+          <img src={`/assets/logos/${file}`} alt={hidden ? "" : name} width={w} height={h} loading="eager" decoding="async" className={`marquee-logo${SOFT.includes(file) ? " soft" : ""}`} />
         </li>
       ))}
     </ul>
@@ -25,7 +26,7 @@ function List({ hidden }: { hidden?: boolean }) {
 
 export function Logos() {
   return (
-    <section className="pt-[var(--space-section)]">
+    <section className="py-[var(--space-half)]">
       <h2 className="sr-only">Companies I worked with</h2>
       <div className="marquee">
         <div className="marquee-track">

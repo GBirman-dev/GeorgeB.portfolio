@@ -13,7 +13,7 @@ export function Reviews() {
   const arrow = "grid size-10 place-items-center rounded-full border border-ink text-ink transition-opacity hover:bg-mint/40 disabled:opacity-30 disabled:hover:bg-transparent";
   const stop = () => { drag.current = null; ref.current?.classList.remove("dragging"); };
   return (
-    <section className="px-6 md:px-20 pb-[var(--space-section)]">
+    <section className="px-6 md:px-20 py-[var(--space-section)]">
       <Reveal className="max-w-[1200px] mx-auto">
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-title font-semibold text-ink">Colleagues say</h2>
@@ -38,12 +38,12 @@ export function Reviews() {
           }}
           onPointerUp={stop}
           onPointerLeave={stop}
-          className="reviews mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4"
+          className="reviews mt-8 md:mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4"
         >
           {reviews.map((r) => (
-            <li key={r.name} className="w-[min(85vw,380px)] shrink-0 snap-start rounded-[24px] border border-hairline p-6 flex flex-col">
+            <li key={r.name} className="w-[min(85vw,380px)] shrink-0 snap-start rounded-[24px] border border-hairline p-6 md:p-8 flex flex-col">
               <p className="text-ink/90">{r.text}</p>
-              <div className="mt-auto flex items-center gap-3 pt-6">
+              <div className="mt-auto flex items-center gap-3 pt-8">
                 <img src={r.image} alt={r.name} width={48} height={48} loading="eager" decoding="async" draggable={false} className="size-12 shrink-0 rounded-full object-cover" />
                 <div>
                   <p className="font-semibold text-ink">{r.name}</p>

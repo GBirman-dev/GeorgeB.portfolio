@@ -66,17 +66,27 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
 /* Logo marquee */
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.marquee-track { display: flex; width: max-content; animation: marquee 45s linear infinite; }
-.marquee-list { display: flex; flex-shrink: 0; align-items: center; gap: 4rem; padding-right: 4rem; }
-.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
-.marquee-logo { height: 1.75rem; width: auto; max-width: 9.5rem; object-fit: contain; filter: grayscale(1) contrast(1.1); opacity: 0.7; transition: opacity 250ms var(--ease); }
-.marquee:hover .marquee-logo { opacity: 1; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; will-change: transform; -webkit-animation: marquee 45s linear infinite; animation: marquee 45s linear infinite; }
+.marquee-list { display: flex; flex-shrink: 0; align-items: center; gap: 2.5rem; padding-right: 2.5rem; }
+.marquee-logo { height: 1.5rem; width: auto; max-width: 8rem; object-fit: contain; filter: grayscale(1) contrast(1.1); opacity: 0.7; transition: opacity 250ms var(--ease); }
+@media (min-width: 768px) {
+  .marquee-list { gap: 4rem; padding-right: 4rem; }
+  .marquee-logo { height: 1.75rem; max-width: 9.5rem; }
+}
+.marquee .marquee-logo.soft { height: 1.25rem; }
+/* Pause and brighten only for a real mouse; touch taps leave sticky :hover/:focus */
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+  .marquee:hover .marquee-logo { opacity: 1; }
+}
+@-webkit-keyframes marquee { to { -webkit-transform: translate3d(-50%, 0, 0); transform: translate3d(-50%, 0, 0); } }
+@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
 @media (prefers-reduced-motion: reduce) {
   .marquee { -webkit-mask-image: none; mask-image: none; }
-  .marquee-track { animation: none; width: auto; }
-  .marquee-list { flex-wrap: wrap; gap: 1.5rem 3rem; padding-right: 0; }
+  .marquee-track { -webkit-animation: none; animation: none; width: auto; will-change: auto; justify-content: center; }
+  .marquee-list { flex-shrink: 1; flex-wrap: wrap; justify-content: center; gap: 1.5rem 2.5rem; padding-right: 0; }
   .marquee-list[aria-hidden="true"] { display: none; }
+  .marquee-logo { opacity: 1; }
 }
 
 /* Reviews drag + hint */
@@ -84,3 +94,5 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 .reviews.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
 .swipe-hint { display: none; }
 @media (pointer: coarse) { .swipe-hint { display: inline-flex; } }
+
+@layer base { p, li { line-height: 1.65; } }
