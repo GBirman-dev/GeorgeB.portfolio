@@ -82,8 +82,8 @@ export const cases: Case[] = [
       "Ownership means saying no: focus beat covering listings, investments, rentals and services at once.",
       "A community turns into users when the main steps are simple and automated.",
     ],
-    outcome: "Grew the platform from 10k to 18k users in about a year; +45% paid conversion and 25% less drop-off from paywall tests; version 3 shipped",
-    result: "+45% paid conversion, 25% less drop-off, 10k to 18k users in about a year.",
+    outcome: "Grew the platform from 10k to 18k active users in a year; +45% paid conversion and 25% less drop-off from paywall tests; version 3 shipped",
+    result: "+45% paid conversion, 25% less drop-off, 10k to 18k active users in a year.",
   },
   {
     slug: "tanaruz-boats",
@@ -184,7 +184,7 @@ export const experience = [
     role: "Technical Product Owner",
     period: "Feb 2025 – Present",
     highlights: [
-      "Grew the platform from 10k to 18k users in about a year.",
+      "Grew active users from 10,000 to 18,000 in a year.",
       "Closed partnerships with HousingAnywhere and Kamernet for steady revenue and ready-to-rent visitors.",
     ],
   },
@@ -195,7 +195,7 @@ export const experience = [
     highlights: [
       "Led a team of three (product, design, engineering) across four products at the same time.",
       "Grew the design team from 4 to 11.",
-      "Shared design system made handing designs to developers 30% smoother.",
+      "Figma designs built on Tailwind guidelines, plus a backlog kept current with every change, made handoff to developers 30% smoother.",
     ],
   },
   {
