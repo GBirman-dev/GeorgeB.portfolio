@@ -1,18 +1,25 @@
 import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { CV, EMAIL } from "./lib";
+import { EMAIL } from "./lib";
 
-const SENTENCE = "I turn half-built products into things people pay for.";
+const SENTENCE = "I turn unfinished products into ones people pay for.";
+
+const INTRO = [
+  "I started as a designer, so I naturally work at the intersection of user experience, business strategy and technology.",
+  "At Hestiva, I took over an unfinished rental product with no established brand. Working alongside a three-person engineering team, I rebuilt it into KeyScout, reaching 350 paid subscriptions in eight months. It has since passed 500. When users started dropping off at the paywall, I led the checkout redesign and A/B testing from start to finish, increasing conversion by 45%.",
+  "Earlier in my career, I delivered six digital product projects in 12 months across four sectors, including designing AFM-regulated investor journeys for a platform that raised €5.26M from private investors.",
+  "I use rapid prototyping, including AI-assisted tools, to validate ideas before committing engineering resources. I believe successful product development doesn't end at launch; it starts with understanding what users actually do with what you've built.",
+];
 
 function Portrait() {
-  // step 1 idle, step 2 hover/hold, step 3 after 2.5s: green gone until reload
+  // step 1 idle, step 2 hover/hold, step 3 after 1.2s: green gone until reload
   const [on, setOn] = useState(false);
   const [done, setDone] = useState(false);
   const timer = useRef<number>();
   const start = () => {
     setOn(true);
     clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setDone(true), 2500);
+    timer.current = window.setTimeout(() => setDone(true), 1200);
   };
   const stop = () => {
     clearTimeout(timer.current);
@@ -68,6 +75,7 @@ export function Hero() {
     <section className="px-6 md:px-20 pt-10 pb-14 md:pt-20 md:pb-20">
       <div className="max-w-[1200px] mx-auto grid md:grid-cols-12 gap-10 md:gap-14 items-end">
         <div className="md:col-span-7 md:order-1 order-2 md:self-center">
+          <p className="mb-4 text-xl md:text-2xl font-semibold text-ink">Hi, I'm Georgi.</p>
           <h1 className="text-[clamp(2.5rem,5.6vw,5rem)] leading-[1.05] md:leading-[1.02] tracking-[-0.03em] font-semibold text-ink max-w-[16em]">
             {SENTENCE.split(" ").map((word, i) => (
               <span key={i}>
@@ -75,14 +83,17 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="mt-7 text-lg leading-[1.6] text-ink/80 max-w-[60ch]">
-            Technical Product Owner. Open to full-time and contract roles in Lausanne, in person or hybrid in Switzerland, or remote.
+          <p className="mt-7 font-mono text-sm text-ink/70">
+            Growth Product Manager · Product designer by training · Based in Lausanne
           </p>
+          <div className="mt-7 space-y-4 text-lg leading-[1.6] text-ink/80 max-w-[60ch]">
+            {INTRO.map((t) => <p key={t}>{t}</p>)}
+          </div>
           <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
-            <a href={`mailto:${EMAIL}`} className="btn-primary w-full sm:w-auto">Get in touch</a>
-            <a href={CV} download className="link-grow">
-              CV <ArrowRight className="size-4" aria-hidden="true" />
+            <a href="#work" className="btn-primary w-full sm:w-auto">
+              See the work <ArrowRight className="size-4" aria-hidden="true" />
             </a>
+            <a href={`mailto:${EMAIL}`} className="link-grow">Get in touch</a>
           </div>
         </div>
         <div className="md:col-span-5 md:order-2 order-1">

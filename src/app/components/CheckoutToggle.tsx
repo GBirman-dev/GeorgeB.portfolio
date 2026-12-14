@@ -2,10 +2,10 @@ import { useState } from "react";
 
 type Version = "before" | "after";
 
-// Bars show the size of the change: empty before, full for +45%, and 25/45 of that for -25%.
+// Absolute rates on a 0–100% bar. After = before × 1.45 (conversion) and × 0.75 (drop-off).
 const DATA: Record<Version, { conversion: number; dropoff: number; cLabel: string; dLabel: string }> = {
-  before: { conversion: 0, dropoff: 0, cLabel: "0%", dLabel: "0%" },
-  after: { conversion: 1, dropoff: 0.55, cLabel: "+45%", dLabel: "-25%" },
+  before: { conversion: 0.14, dropoff: 0.74, cLabel: "14%", dLabel: "74%" },
+  after: { conversion: 0.203, dropoff: 0.555, cLabel: "20.3%", dLabel: "55.5%" },
 };
 
 function Bar({ label, value, text, win }: { label: string; value: number; text: string; win: boolean }) {
@@ -63,16 +63,20 @@ export function CheckoutToggle() {
 
       <div className="mt-6 space-y-4">
         <Bar label="Paid conversion" value={d.conversion} text={d.cLabel} win={after} />
-        <Bar label="Drop-off" value={d.dropoff} text={d.dLabel} win={after} />
+        <Bar label="Drop-off at the paywall" value={d.dropoff} text={d.dLabel} win={after} />
       </div>
 
       <p className="mt-6 text-number font-semibold text-ink tabular-nums" aria-live="polite">
-        {after ? "+45%" : "0%"}
+        {d.cLabel}
         <span className="sr-only">
-          {after ? " paid conversion after the change, and drop-off down 25%." : " change in paid conversion and drop-off before the change."}
+          {after
+            ? " paid conversion after the change, up 45% from 14%. Drop-off fell 25%, from 74% to 55.5%."
+            : " paid conversion before the change, with 74% drop-off at the paywall."}
         </span>
       </p>
-      <p className="mt-1 text-sm text-ink/70">{after ? "After: paid conversion +45%, drop-off -25%" : "Before: starting point, no change yet"}</p>
+      <p className="mt-1 text-sm text-ink/70">
+        {after ? "After: paid conversion 14% → 20.3% (+45%), drop-off 74% → 55.5% (-25%)" : "Before: 14% paid conversion, 74% of users dropped off at the paywall"}
+      </p>
     </div>
   );
 }
