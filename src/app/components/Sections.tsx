@@ -29,6 +29,28 @@ export function Award() {
   );
 }
 
+const STATS = [
+  ["500+", "Paid subscriptions, KeyScout"],
+  ["+45%", "Checkout conversion improvement"],
+  ["€5.26M", "Raised by platform with investor journeys I designed"],
+  ["8 yrs", "Product and design experience"],
+];
+
+export function Stats() {
+  return (
+    <section aria-label="Key results" className="px-6 md:px-20 pt-[var(--space-half)]">
+      <dl className="max-w-[1200px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
+        {STATS.map(([n, l], i) => (
+          <Reveal key={n} delay={i} className="border-t border-hairline pt-5 flex flex-col-reverse">
+            <dt className="mt-2 text-ink/70">{l}</dt>
+            <dd className="text-[clamp(2.25rem,4vw,3.5rem)] leading-none font-semibold tracking-[-0.02em] text-ink">{n}</dd>
+          </Reveal>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 export function WhatIDo() {
   return (
     <section className="px-6 md:px-20 pt-[var(--space-section)]">
@@ -71,7 +93,7 @@ export function Proof() {
         <div>
           <h2 className="text-title font-semibold text-ink">Hestiva paywall test</h2>
           <p className="mt-6 md:mt-8 text-lg leading-[1.6] text-ink/80 max-w-[60ch]">
-            I tested changes to the paid sign-up screen (the paywall) side by side. Paid conversion rose 45% and drop-off fell 25%, across 18,000 monthly users.
+            I tested changes to the paid sign-up screen (the paywall) side by side. Paid conversion rose 45%, from 14% to 20.3%, and drop-off fell 25%, from 74% to 55.5%, across 18,000 monthly users.
           </p>
         </div>
         <CheckoutToggle />
