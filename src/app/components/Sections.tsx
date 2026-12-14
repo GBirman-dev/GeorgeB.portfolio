@@ -5,10 +5,11 @@ import { CheckoutToggle } from "./CheckoutToggle";
 import { Reveal } from "./Reveal";
 import { view } from "./lib";
 
+// [title, description, metric, metric caption]
 const DOING = [
-  ["Product ownership", "Roadmaps, backlogs and metrics engineering can ship, from discovery to paying users."],
-  ["UX/UI design", "Flows, design systems and prototypes in Figma, built to be handed over and delivered."],
-  ["Growth and platform", "Sign-up steps, side-by-side tests and partnerships that turn a working product into a growing one."],
+  ["Product ownership", "Roadmaps, backlogs and metrics engineering can ship, from discovery to paying users.", "+45%", "Checkout conversion, Hestiva"],
+  ["UX/UI design", "Flows, design systems and prototypes in Figma, built to be handed over and delivered.", "€5.26M", "Raised through investor journeys I designed"],
+  ["Growth and platform", "Sign-up steps, side-by-side tests and partnerships that turn a working product into a growing one.", "500+", "Paid subscriptions, KeyScout"],
 ];
 
 export function Award() {
@@ -29,37 +30,23 @@ export function Award() {
   );
 }
 
-const STATS = [
-  ["500+", "Paid subscriptions, KeyScout"],
-  ["+45%", "Checkout conversion, Hestiva"],
-  ["€5.26M", "Raised through investor journeys I designed"],
-];
-
-export function Stats() {
-  return (
-    <section aria-label="Key results" className="px-6 md:px-20 pt-[var(--space-half)]">
-      <dl className="max-w-[1200px] mx-auto grid sm:grid-cols-3 gap-x-5 md:gap-x-6 gap-y-8">
-        {STATS.map(([n, l], i) => (
-          <Reveal key={n} delay={i} className="border-t border-hairline pt-5 flex flex-col-reverse justify-end">
-            <dt className="mt-2 text-ink/70">{l}</dt>
-            <dd className="text-[clamp(2.25rem,4vw,3.5rem)] leading-none font-semibold tracking-[-0.02em] text-ink">{n}</dd>
-          </Reveal>
-        ))}
-      </dl>
-    </section>
-  );
-}
-
 export function WhatIDo() {
   return (
     <section className="px-6 md:px-20 pt-[var(--space-section)]">
       <div className="max-w-[1200px] mx-auto">
         <h2 className="sr-only">What I do</h2>
-        <ul className="grid md:grid-cols-3 gap-5 md:gap-6">
-          {DOING.map(([t, d], i) => (
-            <Reveal as="li" key={t} delay={i} className="rounded-[24px] border border-hairline p-6 md:p-8">
+        <ul className="grid md:grid-cols-3 gap-5 md:gap-x-6 md:gap-y-0">
+          {DOING.map(([t, d, n, l], i) => (
+            <Reveal as="li" key={t} delay={i} className="flex flex-col md:grid md:grid-rows-subgrid md:row-span-3 rounded-[24px] border border-hairline p-6 md:p-8">
               <h3 className="text-2xl font-semibold text-ink">{t}</h3>
               <p className="mt-3 text-ink/80">{d}</p>
+              <div className="pt-8">
+                <div className="border-t border-hairline pt-5">
+                  <p className="label text-ink/60">Outcome</p>
+                  <p className="mt-3 text-[clamp(2rem,3.2vw,2.75rem)] leading-none font-semibold tracking-[-0.02em] text-ink">{n}</p>
+                  <p className="mt-2 text-sm text-ink/70">{l}</p>
+                </div>
+              </div>
             </Reveal>
           ))}
         </ul>
