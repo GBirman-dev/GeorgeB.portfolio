@@ -4,12 +4,6 @@ import { EMAIL } from "./lib";
 
 const SENTENCE = "I turn unfinished products into ones people pay for.";
 
-const INTRO = [
-  "I started as a designer, so I naturally work at the intersection of user experience, business strategy and technology.",
-  "At Hestiva, I took over an unfinished rental product with no established brand. Working alongside a three-person engineering team, I rebuilt it into KeyScout, reaching 350 paid subscriptions in eight months. It has since passed 500. When users started dropping off at the paywall, I led the checkout redesign and A/B testing from start to finish, increasing conversion by 45%.",
-  "Earlier in my career, I delivered six digital product projects in 12 months across four sectors, including designing AFM-regulated investor journeys for a platform that raised €5.26M from private investors.",
-  "I use rapid prototyping, including AI-assisted tools, to validate ideas before committing engineering resources. I believe successful product development doesn't end at launch; it starts with understanding what users actually do with what you've built.",
-];
 
 function Portrait() {
   // step 1 idle, step 2 hover/hold, step 3 after 1.2s: green gone until reload
@@ -86,9 +80,9 @@ export function Hero() {
           <p className="mt-7 font-mono text-sm text-ink/70">
             Growth Product Manager · Product designer by training · Based in Lausanne
           </p>
-          <div className="mt-7 space-y-4 text-lg leading-[1.6] text-ink/80 max-w-[60ch]">
-            {INTRO.map((t) => <p key={t}>{t}</p>)}
-          </div>
+          <p className="mt-7 text-lg leading-[1.6] text-ink/80 max-w-[60ch]">
+            I started as a designer, so I work where user experience, business and technology meet. At Hestiva I rebuilt an unfinished rental product into KeyScout, now past 500 paid subscriptions, and lifted checkout conversion 45% through A/B testing.
+          </p>
           <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
             <a href="#work" className="btn-primary w-full sm:w-auto">
               See the work <ArrowRight className="size-4" aria-hidden="true" />
