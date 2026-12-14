@@ -169,10 +169,12 @@ export const award = {
 
 export const about = {
   title: "About",
+  // Story arc: designer -> product lead -> product owner. Headline numbers live in the hero and cards; don't repeat them here.
   summary: [
-    "Technical Product Owner and Senior Product Designer.",
-    "8 years in design, 4+ years leading product.",
-    "Based in Lausanne, Switzerland.",
+    "Eight years in design and four in product taught me to start with what users actually do, not what the roadmap assumes.",
+    "At LeadMind Agency I grew from designing screens to leading product: six projects in 12 months across four sectors, including investor journeys built to Dutch financial regulator (AFM) rules.",
+    "Since 2025 I've owned the product at Hestiva, taking an unfinished rental platform to paying users. I prototype fast, often with AI tools, so engineering time goes only to ideas that have earned it.",
+    "Open to full-time and contract roles: in person or hybrid in Switzerland, or remote.",
   ],
 };
 
@@ -183,7 +185,7 @@ export const experience = [
     period: "Feb 2025 – Present",
     highlights: [
       "Grew the platform from 10k to 18k users in about a year.",
-      "+45% paid conversion from side-by-side tests; KeyScout from 0 to 500+ users.",
+      "Closed partnerships with HousingAnywhere and Kamernet for steady revenue and ready-to-rent visitors.",
     ],
   },
   {
@@ -202,7 +204,7 @@ export const experience = [
     period: "Jul 2022 – Jan 2024",
     highlights: [
       "First design hire at the agency.",
-      "25M+ raised for property investment brands.",
+      "Designed campaigns that helped property investment brands raise €25M+.",
     ],
   },
 ];

@@ -5,48 +5,47 @@ import { CheckoutToggle } from "./CheckoutToggle";
 import { Reveal } from "./Reveal";
 import { view } from "./lib";
 
+// [title, description, metric, metric caption]
 const DOING = [
-  ["Product ownership", "Roadmaps, backlogs and metrics engineering can ship, from discovery to paying users."],
-  ["UX/UI design", "Flows, design systems and prototypes in Figma, built to be handed over and delivered."],
-  ["Growth and platform", "Sign-up steps, side-by-side tests and partnerships that turn a working product into a growing one."],
+  ["Product ownership", "Roadmaps, backlogs and metrics engineering can ship, from discovery to paying users.", "+45%", "Checkout conversion, Hestiva"],
+  ["UX/UI design", "Flows, design systems and prototypes in Figma, built to be handed over and delivered.", "€5.26M", "Raised through investor journeys I designed"],
+  ["Growth and platform", "Sign-up steps, side-by-side tests and partnerships that turn a working product into a growing one.", "500+", "Paid subscriptions, KeyScout"],
 ];
 
-export function Award() {
+function Band({ label, name, title, sub, href, cta }: { label: string; name: string; title: string; sub: string; href: string; cta: string }) {
   return (
-    <section aria-label="Award" className="on-mint bg-mint px-6 md:px-20 py-8 md:py-10">
+    <section aria-label={label} className="on-mint bg-mint px-6 md:px-20 py-8 md:py-10">
       <div className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
         <div>
           <p className="text-ink text-lg font-semibold leading-snug">
-            <span className="font-mono">{award.name}</span> {award.title}, {award.date}
+            <span className="font-mono">{name}</span> {title}
           </p>
-          <p className="mt-1 text-sm text-ink/70">{award.role}</p>
+          <p className="mt-1 text-sm text-ink/70">{sub}</p>
         </div>
-        <a href={award.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-ink underline underline-offset-4 hover:opacity-70">
-          Read in Computable <ArrowUpRight className="size-4" aria-hidden="true" />
+        <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-ink underline underline-offset-4 hover:opacity-70">
+          {cta} <ArrowUpRight className="size-4" aria-hidden="true" />
         </a>
       </div>
     </section>
   );
 }
 
-const STATS = [
-  ["500+", "Paid subscriptions, KeyScout"],
-  ["+45%", "Checkout conversion, Hestiva"],
-  ["€5.26M", "Raised through investor journeys I designed"],
-];
+export function Award() {
+  return <Band label="Award" name={award.name} title={`${award.title}, ${award.date}`} sub={award.role} href={award.url} cta="Read in Computable" />;
+}
 
-export function Stats() {
+export function KeyScout() {
   return (
-    <section aria-label="Key results" className="px-6 md:px-20 pt-[var(--space-half)]">
-      <dl className="max-w-[1200px] mx-auto grid sm:grid-cols-3 gap-x-5 md:gap-x-6 gap-y-8">
-        {STATS.map(([n, l], i) => (
-          <Reveal key={n} delay={i} className="border-t border-hairline pt-5 flex flex-col-reverse justify-end">
-            <dt className="mt-2 text-ink/70">{l}</dt>
-            <dd className="text-[clamp(2.25rem,4vw,3.5rem)] leading-none font-semibold tracking-[-0.02em] text-ink">{n}</dd>
-          </Reveal>
-        ))}
-      </dl>
-    </section>
+    <div className="mt-[var(--space-section)]">
+      <Band
+        label="KeyScout"
+        name="KeyScout"
+        title="Co-created, from 0 to 500+ paid subscriptions"
+        sub="Unfinished rental product rebuilt at Hestiva Platforms"
+        href="https://keyscout.com/"
+        cta="View KeyScout"
+      />
+    </div>
   );
 }
 
@@ -55,11 +54,18 @@ export function WhatIDo() {
     <section className="px-6 md:px-20 pt-[var(--space-section)]">
       <div className="max-w-[1200px] mx-auto">
         <h2 className="sr-only">What I do</h2>
-        <ul className="grid md:grid-cols-3 gap-5 md:gap-6">
-          {DOING.map(([t, d], i) => (
-            <Reveal as="li" key={t} delay={i} className="rounded-[24px] border border-hairline p-6 md:p-8">
+        <ul className="grid md:grid-cols-3 gap-5 md:gap-x-6 md:gap-y-0">
+          {DOING.map(([t, d, n, l], i) => (
+            <Reveal as="li" key={t} delay={i} className="flex flex-col md:grid md:grid-rows-subgrid md:row-span-3 rounded-[24px] border border-hairline p-6 md:p-8">
               <h3 className="text-2xl font-semibold text-ink">{t}</h3>
               <p className="mt-3 text-ink/80">{d}</p>
+              <div className="pt-8">
+                <div className="border-t border-hairline pt-5">
+                  <p className="label text-ink/60">Outcome</p>
+                  <p className="mt-3 text-[clamp(2rem,3.2vw,2.75rem)] leading-none font-semibold tracking-[-0.02em] text-ink">{n}</p>
+                  <p className="mt-2 text-sm text-ink/70">{l}</p>
+                </div>
+              </div>
             </Reveal>
           ))}
         </ul>
@@ -96,12 +102,6 @@ export function Proof() {
           </p>
         </div>
         <CheckoutToggle />
-      </Reveal>
-      <Reveal className="max-w-[1200px] mx-auto mt-12 md:mt-16 border-t border-hairline pt-6 md:pt-8 flex flex-wrap items-center justify-between gap-x-8">
-        <p className="text-ink"><span className="font-semibold">KeyScout:</span> co-created, from 0 to 500+ users.</p>
-        <a href="https://keyscout.com/" target="_blank" rel="noopener noreferrer" className="link-grow">
-          View KeyScout <ArrowUpRight className="size-4" aria-hidden="true" />
-        </a>
       </Reveal>
     </section>
   );

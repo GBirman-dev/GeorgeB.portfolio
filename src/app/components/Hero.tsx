@@ -67,8 +67,8 @@ function Portrait() {
 export function Hero() {
   return (
     <section className="px-6 md:px-20 pt-10 pb-14 md:pt-20 md:pb-20">
-      <div className="max-w-[1200px] mx-auto grid md:grid-cols-12 gap-10 md:gap-14 items-end">
-        <div className="md:col-span-7 md:order-1 order-2 md:self-center">
+      <div className="max-w-[1200px] mx-auto grid md:grid-cols-12 gap-10 md:gap-14 items-center">
+        <div className="md:col-span-7 md:order-1 order-2">
           <p className="mb-4 text-xl md:text-2xl font-semibold text-ink">Hi, I'm George.</p>
           <h1 className="text-[clamp(2.5rem,5.6vw,5rem)] leading-[1.05] md:leading-[1.02] tracking-[-0.03em] font-semibold text-ink max-w-[16em]">
             {SENTENCE.split(" ").map((word, i) => (
