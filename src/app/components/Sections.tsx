@@ -12,21 +12,40 @@ const DOING = [
   ["Growth and platform", "Sign-up steps, side-by-side tests and partnerships that turn a working product into a growing one.", "500+", "Paid subscriptions, KeyScout"],
 ];
 
-export function Award() {
+function Band({ label, name, title, sub, href, cta }: { label: string; name: string; title: string; sub: string; href: string; cta: string }) {
   return (
-    <section aria-label="Award" className="on-mint bg-mint px-6 md:px-20 py-8 md:py-10">
+    <section aria-label={label} className="on-mint bg-mint px-6 md:px-20 py-8 md:py-10">
       <div className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
         <div>
           <p className="text-ink text-lg font-semibold leading-snug">
-            <span className="font-mono">{award.name}</span> {award.title}, {award.date}
+            <span className="font-mono">{name}</span> {title}
           </p>
-          <p className="mt-1 text-sm text-ink/70">{award.role}</p>
+          <p className="mt-1 text-sm text-ink/70">{sub}</p>
         </div>
-        <a href={award.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-ink underline underline-offset-4 hover:opacity-70">
-          Read in Computable <ArrowUpRight className="size-4" aria-hidden="true" />
+        <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 font-semibold text-ink underline underline-offset-4 hover:opacity-70">
+          {cta} <ArrowUpRight className="size-4" aria-hidden="true" />
         </a>
       </div>
     </section>
+  );
+}
+
+export function Award() {
+  return <Band label="Award" name={award.name} title={`${award.title}, ${award.date}`} sub={award.role} href={award.url} cta="Read in Computable" />;
+}
+
+export function KeyScout() {
+  return (
+    <div className="mt-[var(--space-section)]">
+      <Band
+        label="KeyScout"
+        name="KeyScout"
+        title="Co-created, from 0 to 500+ paid subscriptions"
+        sub="Unfinished rental product rebuilt at Hestiva Platforms"
+        href="https://keyscout.com/"
+        cta="View KeyScout"
+      />
+    </div>
   );
 }
 
@@ -83,12 +102,6 @@ export function Proof() {
           </p>
         </div>
         <CheckoutToggle />
-      </Reveal>
-      <Reveal className="max-w-[1200px] mx-auto mt-12 md:mt-16 border-t border-hairline pt-6 md:pt-8 flex flex-wrap items-center justify-between gap-x-8">
-        <p className="text-ink"><span className="font-semibold">KeyScout:</span> co-created, from 0 to 500+ users.</p>
-        <a href="https://keyscout.com/" target="_blank" rel="noopener noreferrer" className="link-grow">
-          View KeyScout <ArrowUpRight className="size-4" aria-hidden="true" />
-        </a>
       </Reveal>
     </section>
   );
