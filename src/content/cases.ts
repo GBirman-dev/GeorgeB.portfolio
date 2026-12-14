@@ -53,7 +53,7 @@ export const cases: Case[] = [
     slug: "hestiva-platforms",
     title: "Hestiva Platforms",
     oneLiner: "From a Facebook community to a rental platform for the Benelux market.",
-    role: "Technical Product Owner",
+    role: "Growth Product Manager",
     year: "Feb 2025 to present",
     team: "",
     thumbnail: "/assets/project-thumbnails/hestiva-platforms-project-thumbnail.webp",
@@ -70,7 +70,7 @@ export const cases: Case[] = [
     whatItIs:
       "Hestiva began as a Facebook-driven community in 2019 and grew into a platform for the Dutch real estate market, now focused on rentals in the Benelux.",
     howIMadeIt:
-      "In February 2025 I became Technical Product Owner and led version 3, built to grow and stay simple to run. I tested changes to the paid sign-up screen (the paywall) side by side, which raised paid conversion and cut drop-off.",
+      "In February 2025 I became Growth Product Manager and led version 3, built to grow and stay simple to run. I tested changes to the paid sign-up screen (the paywall) side by side, which raised paid conversion and cut drop-off.",
     decisions: [
       "Narrowed an overloaded scope to rental listings in the Benelux market.",
       "Free access for renters and landlords, with a paid premium plan to earn revenue.",
@@ -181,7 +181,7 @@ export const about = {
 export const experience = [
   {
     company: "Hestiva Platforms B.V.",
-    role: "Technical Product Owner",
+    role: "Growth Product Manager",
     period: "Feb 2025 – Present",
     highlights: [
       "Grew active users from 10,000 to 18,000 in a year.",
